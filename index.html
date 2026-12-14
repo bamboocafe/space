@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BamBoo Cafe — SPACE — | Không Gian Xanh & Văn Hóa Việt tại Chợ Hàng, Hải Phòng</title>
+  <meta name="description" content="BamBoo Cafe — SPACE — Không gian xanh đậm chất văn hóa Việt tại cuối đường Hoàng Minh Thảo giao Nguyễn Văn Linh, trung tâm Chợ Hàng, Hải Phòng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1B4D2E;
+      --green-mid: #2E6F40;
+      --green-light: #E8F1EA;
+      --brown-wood: #4E2714;
+      --gold-accent: #C49A3A;
+      --cream-bg: #FAF7F0;
+      --cream-card: #FFFFFF;
+      --text-main: #232B24;
+      --text-muted: #5C685E;
+      --shadow: 0 10px 30px rgba(27, 77, 46, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(27, 77, 46, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--green-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .logo-text strong span {
+      color: var(--brown-wood);
+    }
+
+    .logo-text small {
+      font-size: 0.68rem;
+      letter-spacing: 3.5px;
+      color: var(--green-mid);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 26px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--green-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(27, 77, 46, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 56px 20px 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid rgba(27, 77, 46, 0.15);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      color: var(--green-dark);
+      line-height: 1.22;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--brown-wood);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-top: 18px;
+      border-top: 1px dashed rgba(27, 77, 46, 0.2);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #1B4D2E, #2D6A42);
+      border-radius: 24px;
+      padding: 36px 28px;
+      color: #FAF7F0;
+      position: relative;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: rgba(196, 154, 58, 0.15);
+      border-radius: 50%;
+      bottom: -60px;
+      right: -60px;
+    }
+
+    .visual-card-inner {
+      border: 1px solid rgba(250, 247, 240, 0.25);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .visual-card-inner .tag-soft {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #E6C775;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .visual-card-inner h3 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .visual-card-inner p {
+      font-size: 0.92rem;
+      color: rgba(250, 247, 240, 0.88);
+      margin-bottom: 18px;
+    }
+
+    .sunday-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Section General */
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head span {
+      color: var(--green-mid);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--green-dark);
+      margin: 8px 0 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Feature Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--cream-card);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(27, 77, 46, 0.07);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--brown-wood);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Menu Preview */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 77, 46, 0.2);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green-dark);
+      color: #fff;
+      border-color: var(--green-dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .menu-item {
+      background: #fff;
+      padding: 18px 22px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid rgba(27, 77, 46, 0.08);
+    }
+
+    .menu-item h4 {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .menu-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      color: var(--brown-wood);
+      font-size: 1.02rem;
+      white-space: nowrap;
+    }
+
+    /* Cho Hang Banner */
+    .chohang-box {
+      background: linear-gradient(120deg, #E8F1EA 0%, #F4EFE4 100%);
+      border-radius: 24px;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: center;
+      border: 1px solid rgba(27, 77, 46, 0.14);
+    }
+
+    .chohang-box h2 {
+      font-size: 1.85rem;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .chohang-box p {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .chohang-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chohang-highlights span {
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--green-dark);
+    }
+
+    /* Location & Footer */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .info-panel {
+      background: #fff;
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-list li {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .info-list strong {
+      color: var(--green-dark);
+    }
+
+    .map-placeholder {
+      background: #E2ECE4;
+      border-radius: var(--radius);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      border: 1.5px dashed rgba(27, 77, 46, 0.3);
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: rgba(250, 247, 240, 0.85);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      nav ul {
+        display: none;
+      }
+      .hero, .grid-3, .menu-grid, .chohang-box, .location-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-box">
+        <!-- Thay src bên dưới bằng file ảnh logo tách nền của quán khi đưa lên host -->
+        <div class="logo-text">
+          <strong>BamBoo <span>Cafe</span></strong>
+          <small>— SPACE —</small>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#khong-gian">Không gian</a></li>
+          <li><a href="#thuc-don">Thực đơn</a></li>
+          <li><a href="#cho-hang">Phiên Chợ Hàng</a></li>
+          <li><a href="#lien-he">Địa chỉ</a></li>
+        </ul>
+      </nav>
+      <a href="#lien-he" class="btn btn-primary">Chỉ đường tới quán</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="badge">🌿 Sắp ra mắt • Không gian xanh & Văn hóa Việt</span>
+      <h1>Khoảng thở xanh mộc mạc giữa lòng <span>Chợ Hàng Hải Phòng</span></h1>
+      <p>
+        <strong>BamBoo Cafe — SPACE —</strong> mang hơi thở tre trúc truyền thống hòa quyện cùng thiên nhiên xanh mát tại nút giao cuối Hoàng Minh Thảo – Nguyễn Văn Linh. Điểm dừng chân thư thái cho những tâm hồn yêu cà phê Việt, cây cảnh và thú cưng.
+      </p>
+      <div class="hero-actions">
+        <a href="#thuc-don" class="btn btn-primary">Xem thực đơn dự kiến</a>
+        <a href="#lien-he" class="btn btn-outline">Xem vị trí trên bản đồ</a>
+      </div>
+      <div class="hero-meta">
+        <span>📍 Cuối Hoàng Minh Thảo giao Nguyễn Văn Linh</span>
+        <span>🕖 Mở cửa: 06:30 – 22:30 hàng ngày</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-card-inner">
+        <span class="tag-soft">BamBoo Cafe — SPACE —</span>
+        <h3>Nét Việt Trong Từng Tách Cà Phê</h3>
+        <p>
+          Không gian mở ngập tràn cây xanh, chất liệu tre gỗ mộc mạc, lý tưởng để nhâm nhi ly cà phê pha máy đậm vị sau buổi dạo chợ cây cảnh & thú cưng.
+        </p>
+        <div class="sunday-pill">☀️ Điểm hẹn đặc biệt sáng Chủ nhật phiên Chợ Hàng</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Không gian & Giá trị -->
+  <section id="khong-gian">
+    <div class="section-head">
+      <span>Câu chuyện thương hiệu</span>
+      <h2>Ba nét riêng tại BamBoo Cafe — SPACE —</h2>
+      <p>Một góc trú ẩn bình yên ngay cửa ngõ khu Chợ Hàng sầm uất của thành phố Cảng.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🎋</div>
+        <h3>Không gian xanh bản địa</h3>
+        <p>Thiết kế lấy cảm hứng từ lũy tre làng Việt kết hợp mảng xanh cây cảnh tự nhiên, đón nắng gió thoáng đãng suốt bốn mùa.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">☕</div>
+        <h3>Cà phê & Trà Việt chuẩn vị</h3>
+        <p>Tuyển chọn hạt cà phê rang mộc pha máy chuyên nghiệp cùng các dòng trà thảo mộc, nước trái cây thanh mát giải nhiệt.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🐾</div>
+        <h3>Thân thiện cây cảnh & thú cưng</h3>
+        <p>Khu vực sân vườn rộng rãi, thoáng mát, sẵn sàng chào đón khách dạo chợ cây cảnh hoặc dắt thú cưng ghé nghỉ chân.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thực đơn mẫu (Có lọc danh mục bằng JS) -->
+  <section id="thuc-don">
+    <div class="section-head">
+      <span>Hương vị đặc trưng</span>
+      <h2>Thực đơn BamBoo Cafe</h2>
+      <p>Danh sách món mẫu để anh test giao diện — sau này sẽ đồng bộ trực tiếp từ hệ thống quản lý.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">Tất cả</button>
+      <button class="tab-btn" onclick="filterMenu('coffee', this)">Cà phê Việt & Máy</button>
+      <button class="tab-btn" onclick="filterMenu('tea', this)">Trà trái cây & Thảo mộc</button>
+      <button class="tab-btn" onclick="filterMenu('special', this)">Món đặc trưng BamBoo</button>
+    </div>
+
+    <div class="menu-grid" id="menu-list">
+      <div class="menu-item" data-cat="coffee">
+        <div>
+          <h4>Cà phê Nâu / Đen truyền thống</h4>
+          <p>Hạt Robusta rang mộc đậm đà, thơm hương gỗ nhẹ</p>
+        </div>
+        <span class="menu-price">25.000đ</span>
+      </div>
+      <div class="menu-item" data-cat="coffee">
+        <div>
+          <h4>Bạc Xỉu cốt dừa BamBoo</h4>
+          <p>Vị cà phê dịu nhẹ hòa quyện cùng sữa tươi và cốt dừa béo thơm</p>
+        </div>
+        <span class="menu-price">32.000đ</span>
+      </div>
+      <div class="menu-item" data-cat="special">
+        <div>
+          <h4>Trà Tre Xanh Lá Dứa</h4>
+          <p>Thức uống thanh mát mang dấu ấn riêng của BamBoo Space</p>
+        </div>
+        <span class="menu-price">35.000đ</span>
+      </div>
+      <div class="menu-item" data-cat="tea">
+        <div>
+          <h4>Trà Đào Cam Sả</h4>
+          <p>Trà đen ủ lạnh kết hợp đào miếng giòn và hương sả tươi</p>
+        </div>
+        <span class="menu-price">35.000đ</span>
+      </div>
+      <div class="menu-item" data-cat="coffee">
+        <div>
+          <h4>Cà phê Muối Hải Phòng</h4>
+          <p>Lớp kem muối mặn ngọt mịn màng phủ trên nền espresso đậm vị</p>
+        </div>
+        <span class="menu-price">35.000đ</span>
+      </div>
+      <div class="menu-item" data-cat="tea">
+        <div>
+          <h4>Trà Sen Vàng Kem Phô Mai</h4>
+          <p>Hương sen thanh tao kết hợp lớp kem sữa béo nhẹ</p>
+        </div>
+        <span class="menu-price">38.000đ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Điểm nhấn Chợ Hàng -->
+  <section id="cho-hang">
+    <div class="chohang-box">
+      <div>
+        <h2>Điểm dừng chân lý tưởng mỗi phiên Chợ Hàng sáng Chủ nhật</h2>
+        <p>
+          Nằm ngay nút giao <strong>cuối đường Hoàng Minh Thảo – Nguyễn Văn Linh</strong>, bao quanh bởi thế giới cây cảnh, hoa kiểng và thú cưng sầm uất nhất Hải Phòng. Sau khi dạo một vòng phiên chợ sáng Chủ nhật, mời bạn ghé BamBoo Cafe để nghỉ chân, ngắm cây và trò chuyện cùng những người chung đam mê.
+        </p>
+        <div class="chohang-highlights">
+          <span>🌱 Chỗ để xe thuận tiện</span>
+          <span>🐕 Khu sân vườn thoáng cho thú cưng</span>
+          <span>📸 Nhiều góc check-in đậm chất Việt</span>
+        </div>
+      </div>
+      <div style="text-align: center;">
+        <div style="background: #fff; padding: 24px; border-radius: 18px; box-shadow: var(--shadow);">
+          <p style="font-size: 0.85rem; color: var(--green-mid); font-weight: 700; margin-bottom: 6px;">PHIÊN CHỢ HÀNG HÀNG TUẦN</p>
+          <h3 style="font-size: 1.5rem; color: var(--brown-wood); margin-bottom: 8px;">Sáng Chủ Nhật</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">Mở cửa đón khách từ 06:00 sáng</p>
+          <a href="#lien-he" class="btn btn-primary" style="width: 100%;">Lưu vị trí quán</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liên hệ & Bản đồ -->
+  <section id="lien-he">
+    <div class="section-head">
+      <span>Ghé thăm chúng tôi</span>
+      <h2>Địa chỉ & Liên hệ</h2>
+    </div>
+
+    <div class="location-grid">
+      <div class="info-panel">
+        <div>
+          <h3 style="font-size: 1.45rem; color: var(--green-dark);">BamBoo Cafe — SPACE —</h3>
+          <ul class="info-list">
+            <li><strong>📍 Địa chỉ:</strong> Cuối đường Hoàng Minh Thảo giao Nguyễn Văn Linh, khu vực Chợ Hàng, Hải Phòng.</li>
+            <li><strong>⏰ Giờ mở cửa:</strong> 06:30 – 22:30 (Riêng Chủ nhật mở từ 06:00).</li>
+            <li><strong>📞 Hotline:</strong> Đang cập nhật số điện thoại quán</li>
+            <li><strong>🌐 Fanpage:</strong> BamBoo Cafe - Space Hải Phòng</li>
+          </ul>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://maps.google.com/?q=Hoàng+Minh+Thảo+Nguyễn+Văn+Linh+Hải+Phòng" target="_blank" rel="noopener" class="btn btn-primary">Mở Google Maps</a>
+          <a href="#" class="btn btn-outline">Nhắn tin Fanpage</a>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <div style="font-size: 2.2rem; margin-bottom: 10px;">🗺️</div>
+        <h4 style="color: var(--green-dark); margin-bottom: 8px;">Bản đồ Google Maps sẽ nhúng tại đây</h4>
+        <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 340px;">
+          Sau khi anh tạo & xác minh ghim địa điểm trên Google Business Profile, em sẽ thay bằng mã nhúng bản đồ tương tác trực tiếp của quán.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>BamBoo Cafe — SPACE —</strong> • Không gian xanh & Văn hóa Việt</p>
+    <p style="margin-top: 6px; font-size: 0.82rem; opacity: 0.8;">Cuối Hoàng Minh Thảo giao Nguyễn Văn Linh, Chợ Hàng, Hải Phòng</p>
+  </footer>
+
+  <script>
+    function filterMenu(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.menu-item').forEach(item => {
+        if (category === 'all' || item.dataset.cat === category) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
